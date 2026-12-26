@@ -2,6 +2,7 @@
 
 Telefonda (Android ve iPhone) çalışan tekstil bilgi uygulaması. Sekmeler: **Elyaf, İplik, Örme, Boyahane**.
 Şu an Elyaf (12 konu) ve Örme (22 konu) sekmeleri dolu. İnternet olmadan da açılır.
+Dolu sekmelerde üç görünüm var: **Fihrist** (liste ve tablo), **Akış** (çizimli ağaç), **Karşılaştırma** (iki üç konu yan yana).
 
 ## GitHub'a yükleme
 1. github.com'da sağ üstten **+ > New repository**. Ad: `tekstil-bilgi`, **Public**, **Create repository**.

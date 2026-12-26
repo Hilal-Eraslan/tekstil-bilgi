@@ -4,7 +4,7 @@
 const AD = 'tekstil-bilgi-2';
 const BILGI = ['index.html', 'cizimler.js', 'cizimler-orme.js', 'elyaf.js', 'iplik.js', 'orme.js', 'boyahane.js'];
 const SABIT = ['manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'yazi-a.woff2', 'yazi-a-tr.woff2', 'yazi-b.woff2', 'yazi-b-tr.woff2', 'yazi-c.woff2', 'yazi-c-tr.woff2'];
+  'yazi-b.woff2', 'yazi-b-tr.woff2', 'yazi-c.woff2', 'yazi-c-tr.woff2'];
 const adres = y => new URL(y, location.href).href;
 
 // taze verilirse aradaki bekletilmiş kopyalar atlanır, dosya doğrudan GitHub'dan gelir
@@ -45,7 +45,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   const eski = (await caches.keys()).filter(k => k.startsWith('tekstil-bilgi') && k !== AD);
   await self.clients.claim();
   await Promise.all(eski.map(k => caches.delete(k)));
-  if (eski.length) await haberVer();
+  // İlk sürümlerden geçiş: açık sayfa eski dosyalarla kalmasın, bir kez yeniden açılsın
+  if (eski.length) for (const s of await self.clients.matchAll({ type: 'window' })) await s.navigate(s.url).catch(haberVer);
 })()));
 self.addEventListener('message', e => {
   if (e.data === 'denetle' || e.data === 'onar') e.waitUntil(denetle(e.data === 'onar').catch(() => { }));
