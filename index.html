@@ -343,8 +343,14 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && location.h
   const tazele = () => { try { sessionStorage.setItem('tazelendi', Date.now()); } catch { } location.reload(); };
   const azOnce = () => { try { return Date.now() - (+sessionStorage.getItem('tazelendi') || 0) < 60000; } catch { return false; } };
   for (const o of ['pointerdown', 'keydown']) addEventListener(o, () => { dokundu = true; }, { passive: true });
+  // Dosyaların bir kısmı eski kalmışsa (çizimler eksikse) hepsini yeniden iste, gelince sayfayı yenile
+  const eksik = !CIZIM.liste || !BOLUMLER.elyaf || Object.values(KONU).some(k => k.doku.startsWith('o-') && !CIZIM.liste().D.includes(k.doku));
+  const onarim = () => { try { const n = +sessionStorage.getItem('onarim') || 0; if (n > 3) return false; sessionStorage.setItem('onarim', n + 1); return true; } catch { return false; } };
+  if (eksik) { sw.addEventListener('controllerchange', () => { if (onarim()) tazele(); }); setTimeout(() => sw.controller?.postMessage('onar'), 1500); }
+  else try { sessionStorage.removeItem('onarim'); } catch { }
   sw.register('sw.js').catch(() => { });
   sw.addEventListener('message', e => { if (e.data !== 'yeni-surum') return;
+    if (eksik && onarim()) return tazele();
     if (!azOnce() && (!dokundu || Date.now() - acilis < 2500)) return tazele(); // yeni açıldıysa hemen göster
     bekliyor = true; $('#haber').hidden = false; }); // okurken bölme; uygulama arkaya alınınca kendiliğinden yenilenir
   const bak = () => { if (Date.now() - sonBakis > 20000) { sonBakis = Date.now(); sw.controller?.postMessage('denetle'); } };

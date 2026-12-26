@@ -115,7 +115,7 @@ window.CIZIM = (() => {
   /* --- dokular: her lifin kendi görünümü (liste ve başlıklarda) --- */
   const doku = (tip, w = 360, h = 150) => {
     const z = zar(11); let s = ''; const ekle = (n, fn) => { for (let i = 0; i < n; i++) s += fn(i, z); };
-    const u = Math.hypot(w, h) + 60, zem = { pamuk: '#a9b7a4', keten: '#6f7f8c', yun: '#7d6a5c', ipek: '#7f3b46', bitkisel: '#5d7a63', kil: '#5b5563', kimyasal: '#33517c', viskoz: '#3f6593', modal: '#2f6f86', asetat: '#6a5b96', sentetik: '#2b3a5e', temel: '#36507a' }[tip];
+    const u = Math.hypot(w, h) + 60, zem = { pamuk: '#a9b7a4', keten: '#6f7f8c', yun: '#7d6a5c', ipek: '#7f3b46', bitkisel: '#5d7a63', kil: '#5b5563', kimyasal: '#33517c', viskoz: '#3f6593', modal: '#2f6f86', asetat: '#6a5b96', sentetik: '#2b3a5e', temel: '#36507a' }[tip] || '#8b93a3';
     if (tip === 'pamuk') ekle(5, (i, z) => serit(yol(-20, h * (i / 4) - 10 + z() * 14, -9 + z() * 18, u, 8 + z() * 8, 150 + z() * 60, z() * 6), 24, 11 + z() * 4));
     if (tip === 'keten') ekle(6, (i, z) => tup(yol(-20, h * (i / 5) - 8 + z() * 10, -8 + z() * 6, u), 15 + z() * 5, K.keten, K.ketenG, { dugum: 13 + (z() * 5 | 0), cizgi: 1, ince: 1.1 }));
     if (tip === 'yun') ekle(6, (i, z) => tup(yol(-20, h * (i / 5) - 4, -5 + z() * 10, u, 9, 62 + z() * 12, z() * 6, 3), 15, K.yun, K.yunG, { pul: 3 }));
