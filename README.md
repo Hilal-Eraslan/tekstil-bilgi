@@ -2,7 +2,8 @@
 
 Telefonda (Android ve iPhone) çalışan tekstil bilgi uygulaması. Sekmeler: **Elyaf, İplik, Örme, Boyahane**.
 Şu an Elyaf (12 konu) ve Örme (22 konu) sekmeleri dolu. İnternet olmadan da açılır.
-Dolu sekmelerde üç görünüm var: **Fihrist** (liste ve tablo), **Akış** (çizimli ağaç), **Karşılaştırma** (iki üç konu yan yana).
+Dolu sekmelerde iki görünüm var: **Akış** (konular, özetleri ve öne çıkan değerleri) ve **Karşılaştırma** (iki üç konu yan yana).
+Görsellerin tamamı ELYAF.docx ve Örgü.docx dosyalarındaki görsellerdir; dokununca büyür.
 
 ## GitHub'a yükleme
 1. github.com'da sağ üstten **+ > New repository**. Ad: `tekstil-bilgi`, **Public**, **Create repository**.
@@ -21,7 +22,8 @@ Dolu sekmelerde üç görünüm var: **Fihrist** (liste ve tablo), **Akış** (�
 | `index.html` | Uygulamanın kendisi: ekranlar, arama, karşılaştırma |
 | `elyaf.js` | Elyaf sekmesinin bütün bilgileri |
 | `orme.js` | Örme sekmesinin bütün bilgileri |
-| `cizimler.js`, `cizimler-orme.js` | Bütün çizimler (kodla çizilir, resim dosyası yok) |
+| `gorsel/` | Word dosyalarındaki 115 görsel ve listedeki küçük kesitleri |
+| `gorseller.js` | Görsellerin listesi ve başlıkları |
 | `sw.js` | İnternetsiz çalışma ve otomatik güncelleme |
 | `manifest.json`, `icon-*.png`, `apple-touch-icon.png` | Ana ekran simgesi ve adı |
 | `yazi-*.woff2` | Yazı tipleri |

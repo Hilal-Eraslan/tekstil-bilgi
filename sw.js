@@ -2,9 +2,10 @@
 // Uygulama telefondaki kopyadan hemen açılır; arkada GitHub'a bakılır. Değişen ya da yeni eklenen dosya varsa
 // hepsi birden indirilir, eksiksiz indiyse hepsi birden değiştirilir (yarısı eski yarısı yeni kalmaz), sonra uygulamaya haber verilir.
 const AD = 'tekstil-bilgi-2';
-const BILGI = ['index.html', 'cizimler.js', 'cizimler-orme.js', 'elyaf.js', 'iplik.js', 'orme.js', 'boyahane.js'];
+const GORSEL_AD = 'tekstil-gorsel-1'; // görsellerin adı içeriğiyle değişir, inen bir daha indirilmez
+const BILGI = ['index.html', 'gorseller.js', 'elyaf.js', 'iplik.js', 'orme.js', 'boyahane.js'];
 const SABIT = ['manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'yazi-b.woff2', 'yazi-b-tr.woff2', 'yazi-c.woff2', 'yazi-c-tr.woff2'];
+  'yazi-b.woff2', 'yazi-b-tr.woff2'];
 const adres = y => new URL(y, location.href).href;
 
 // taze verilirse aradaki bekletilmiş kopyalar atlanır, dosya doğrudan GitHub'dan gelir
@@ -27,6 +28,16 @@ async function hepsiniAl(c) {
   await Promise.all(fark.map(d => yaz(c, d)));
   return fark.length > 0;
 }
+// Eksik görselleri dörder dörder indirir (yarıda kalırsa sonraki açılışta kaldığı yerden sürer), artık kullanılmayanı siler
+let gorselSuren = null;
+const gorselleriTamamla = () => gorselSuren || (gorselSuren = (async () => {
+  const js = await kayitli(await caches.open(AD), 'gorseller.js'); if (!js) return;
+  const g = JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1)), c = await caches.open(GORSEL_AD);
+  const liste = [...Object.values(g.kucuk), ...Object.values(g.hepsi).map(x => x[0])].map(f => adres('gorsel/' + f)), var_ = new Set((await c.keys()).map(r => r.url));
+  for (const u of var_) if (!liste.includes(u)) await c.delete(u);
+  const eksik = liste.filter(u => !var_.has(u));
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let u; (u = eksik.shift());) { const r = await fetch(u); if (r.ok) await c.put(u, r); } }));
+})().finally(() => { gorselSuren = null; }));
 const haberVer = async () => { for (const s of await self.clients.matchAll({ includeUncontrolled: true })) s.postMessage('yeni-surum'); };
 
 let suren = null;
@@ -35,6 +46,7 @@ const denetle = zorla => suren || (suren = (async () => {
   const degisti = zorla || (await Promise.all(BILGI.map(async y => (await indir(y)).veri !== await kayitli(c, y)))).some(Boolean);
   if (degisti && await hepsiniAl(c) || zorla) await haberVer();
 })().finally(() => { suren = null; }));
+const bakim = zorla => denetle(zorla).catch(() => { }).then(gorselleriTamamla).catch(() => { });
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(AD);
@@ -49,10 +61,14 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   if (eski.length) for (const s of await self.clients.matchAll({ type: 'window' })) await s.navigate(s.url).catch(haberVer);
 })()));
 self.addEventListener('message', e => {
-  if (e.data === 'denetle' || e.data === 'onar') e.waitUntil(denetle(e.data === 'onar').catch(() => { }));
+  if (e.data === 'denetle' || e.data === 'onar') e.waitUntil(bakim(e.data === 'onar'));
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  if (e.request.mode === 'navigate') e.waitUntil(denetle().catch(() => { }));
+  if (new URL(e.request.url).pathname.includes('/gorsel/')) return e.respondWith((async () => {
+    const c = await caches.open(GORSEL_AD), k = await c.match(e.request); if (k) return k;
+    const r = await fetch(e.request); if (r.ok) e.waitUntil(c.put(e.request.url, r.clone())); return r;
+  })());
+  if (e.request.mode === 'navigate') e.waitUntil(bakim());
   e.respondWith(caches.open(AD).then(c => c.match(e.request, { ignoreSearch: true })).then(k => k || fetch(e.request)));
 });
