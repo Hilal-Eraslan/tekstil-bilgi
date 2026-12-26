@@ -2,7 +2,7 @@
 // Uygulama telefondaki kopyadan hemen açılır; arkada GitHub'daki dosyalara bakılır,
 // değişen ya da yeni eklenen dosya varsa indirilir ve uygulamaya haber verilir.
 const AD = 'tekstil-bilgi';
-const DOSYALAR = ['./', './index.html', './elyaf.js', './iplik.js', './orme.js', './boyahane.js', './cizimler.js', './manifest.json',
+const DOSYALAR = ['./', './index.html', './elyaf.js', './iplik.js', './orme.js', './boyahane.js', './cizimler.js', './cizimler-orme.js', './manifest.json',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './yazi-a.woff2', './yazi-a-tr.woff2', './yazi-b.woff2', './yazi-b-tr.woff2', './yazi-c.woff2', './yazi-c-tr.woff2'];
 const METIN = /\.(js|html)$|\/$/;

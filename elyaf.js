@@ -7,6 +7,8 @@ BOLUM('elyaf', {
     ['hayvansal', 'Hayvansal lifler'],
     ['kimyasal', 'Kimyasal (yapay) lifler']
   ],
+  tablo: ['nem', 'burusma', 'isi'],
+  kars: { baslik: 'Lifleri karşılaştır', alt: 'Nem, buruşma, dayanım yan yana', ilk: ['pamuk', 'keten', 'viskoz'], tur: 'lif' },
   konular: [
 
 /* ================= TEMEL ================= */

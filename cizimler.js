@@ -257,5 +257,8 @@ window.CIZIM = (() => {
     duze: () => `<path d="M12 44H52L46 56H18Z" fill="#8b97a6" stroke="${K.ink}" stroke-width="2"/>` + cizgi('M20 42C20 24 28 20 30 6M28 42C28 26 32 20 32 6M36 42C36 26 32 20 33 6M44 42C44 24 36 20 34 6', { s: K.kimG, w: 2.4 })
   };
   const simge = ad => S[ad] ? `<svg viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${S[ad]()}</svg>` : '';
-  return { doku, simge, gorsel: (ad, x) => G[ad] ? G[ad](x) : '', adlar: { G: Object.keys(G), S: Object.keys(S) } };
+  // Diğer bölümlerin çizim dosyaları (ör. cizimler-orme.js) bu araçları kullanır ve kendi çizimlerini ekler
+  const D = {}, ekle = (g, sm, dk) => { Object.assign(G, g); Object.assign(S, sm); Object.assign(D, dk); };
+  const arac = { K, svg, yazi, cizgi, daire, elips, grup, yol, d, tup, kilavuz, r1, zar, kimlik, bobin, ok };
+  return { doku: (t, w, h) => D[t] ? D[t](w || 360, h || 150) : doku(t, w, h), simge, gorsel: (ad, x) => G[ad] ? G[ad](x) : '', adlar: { G: Object.keys(G), S: Object.keys(S) }, arac, ekle, liste: () => ({ G: Object.keys(G), S: Object.keys(S), D: Object.keys(D) }) };
 })();
