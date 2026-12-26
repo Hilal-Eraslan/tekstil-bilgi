@@ -20,9 +20,13 @@ Telefonda (Android ve iPhone) çalışan tekstil bilgi uygulaması. Sekmeler: **
 | `index.html` | Uygulamanın kendisi: ekranlar, arama, karşılaştırma |
 | `elyaf.js` | Elyaf sekmesinin bütün bilgileri |
 | `cizimler.js` | Bütün çizimler (kodla çizilir, resim dosyası yok) |
-| `sw.js` | İnternetsiz çalışma ve "Yeni sürüm hazır" uyarısı |
+| `sw.js` | İnternetsiz çalışma ve otomatik güncelleme |
 | `manifest.json`, `icon-*.png`, `apple-touch-icon.png` | Ana ekran simgesi ve adı |
 | `yazi-*.woff2` | Yazı tipleri |
 
-## Bilgi değiştirme
-`elyaf.js` içinde ilgili cümleyi bul, düzelt, kaydet. Telefonda uygulamayı açınca "Yeni sürüm hazır" uyarısı çıkar, **Yenile**'ye dokun.
+## Otomatik güncelleme
+Depoya eklenen ya da değiştirilen her bilgi telefona kendiliğinden gelir, uygulamayı silip yeniden eklemek gerekmez.
+- Uygulama her açılışta ve arkadan öne her gelişinde GitHub'a bakar, yenilik varsa indirir ve gösterir.
+- O sırada bir şey okuyorsan bölmez; "Yeni bilgi eklendi" yazar, uygulamadan çıkınca kendiliğinden yenilenir.
+- GitHub'ın yayına alması birkaç dakika sürebilir (en çok 10 dakika kadar).
+- Yeni bölüm: `iplik.js`, `orme.js` veya `boyahane.js` yüklenince o sekme kendiliğinden dolar.

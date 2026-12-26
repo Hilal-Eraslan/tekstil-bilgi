@@ -150,11 +150,11 @@ mark{background:var(--isaret);color:inherit;border-radius:3px;padding:0 1px}
 </div></header>
 <main id="sayfa"></main>
 <nav class="alt" aria-label="Bölümler"><div class="orta" id="sekmeler"></div></nav>
-<div class="haber" id="haber" role="status" hidden><span>Yeni sürüm hazır.</span><button id="yenile">Yenile</button></div>
+<div class="haber" id="haber" role="status" hidden><span>Yeni bilgi eklendi.</span><button id="yenile">Göster</button></div>
 <noscript>Bu uygulama JavaScript ile çalışır.</noscript>
 
 <script>
-/* Sekmeler. Yeni bölüm eklemek için: içerik dosyasını (ör. iplik.js) ekle ve aşağıda script satırını aç. */
+/* Sekmeler. Yeni bölüm eklemek için içerik dosyasını (iplik.js, orme.js, boyahane.js) yüklemek yeterli; sekme kendiliğinden dolar. */
 const SEKMELER = [
   ['elyaf', 'Elyaf', '<path d="M4 7c3-4 5 4 8 0s5 4 8 0M4 12c3-4 5 4 8 0s5 4 8 0M4 17c3-4 5 4 8 0s5 4 8 0"/>'],
   ['iplik', 'İplik', '<path d="M9 3h6l1 3H8zM8 6l-2 14h12L16 6M7.400 10l8.900 2.400M16.600 10l-9.600 3.600M6.800 15l10.600 2.400M17.300 14.600L6.300 18.600"/>'],
@@ -166,9 +166,9 @@ function BOLUM(id, veri) { BOLUMLER[id] = veri; }
 </script>
 <script src="cizimler.js"></script>
 <script src="elyaf.js"></script>
-<!-- <script src="iplik.js"></script> -->
-<!-- <script src="orme.js"></script> -->
-<!-- <script src="boyahane.js"></script> -->
+<script src="iplik.js"></script>
+<script src="orme.js"></script>
+<script src="boyahane.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), sayfa = $('#sayfa'), ara = $('#ara'), kok = document.documentElement;
@@ -327,10 +327,19 @@ sayfa.addEventListener('click', e => {
 const kt = depo.al('tasarim'); if (TASARIM.some(t => t[0] === kt)) kok.dataset.tasarim = kt;
 ciz();
 
-/* ---- internetsiz çalışma ---- */
+/* ---- internetsiz çalışma ve otomatik güncelleme ---- */
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) {
-  navigator.serviceWorker.register('sw.js').catch(() => { });
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'yeni-surum') $('#haber').hidden = false; });
+  const sw = navigator.serviceWorker; let bekliyor = false, acilis = Date.now(), dokundu = false, sonBakis = Date.now();
+  const tazele = () => { try { sessionStorage.setItem('tazelendi', Date.now()); } catch { } location.reload(); };
+  const azOnce = () => { try { return Date.now() - (+sessionStorage.getItem('tazelendi') || 0) < 60000; } catch { return false; } };
+  for (const o of ['pointerdown', 'keydown']) addEventListener(o, () => { dokundu = true; }, { passive: true });
+  sw.register('sw.js').catch(() => { });
+  sw.addEventListener('message', e => { if (e.data !== 'yeni-surum') return;
+    if (!azOnce() && (!dokundu || Date.now() - acilis < 2500)) return tazele(); // yeni açıldıysa hemen göster
+    bekliyor = true; $('#haber').hidden = false; }); // okurken bölme; uygulama arkaya alınınca kendiliğinden yenilenir
+  const bak = () => { if (Date.now() - sonBakis > 20000) { sonBakis = Date.now(); sw.controller?.postMessage('denetle'); } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (bekliyor) tazele(); } else { acilis = Date.now(); dokundu = false; bak(); } });
+  setInterval(() => { if (!document.hidden) bak(); }, 600000);
 }
 $('#yenile').onclick = () => location.reload();
 }
