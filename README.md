@@ -2,7 +2,7 @@
 
 Telefonda (Android ve iPhone) çalışan tekstil bilgi uygulaması: https://hilal-eraslan.github.io/tekstil-bilgi/
 
-Sekmeler: **Elyaf, İplik, Örme, Boyahane, Kalite, Hesap, Giysi**. Bilgiler kitap kitap değil konu konu durur. Konu içinde her başlık ayrı bir ekrandır, yana kaydırılır; aynı başlığı anlatan bütün kaynaklar alt alta gelir ve her birinin üstünde kaynağı ile sayfası yazar.
+Sekmeler: **Elyaf, İplik, Örme, Boyahane, Kalite, Hesap, Giysi**. Bilgiler kitap kitap değil konu konu durur. Her konu sıralı adımlardan oluşan bir haritayla açılır. Adımda önce kitaplardan aynen alınmış **Kısaca** bölümü, altında dokununca açılan ayrıntılar durur; her ayrıntıda kaynağı ile sayfası yazar. Okunan adımlar işaretlenir ve yalnız o telefonda saklanır.
 İçerik şifrelidir: adresi açan kişi şifreyi yazmadan yazıları ve görselleri göremez. Şifre her telefonda bir kez yazılır, sonra internet olmadan da açılır.
 
 ## Telefona ekleme
